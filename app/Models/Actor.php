@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Actor extends Model
 {
-    protected $fillable = ['name', 'photo', 'popular_film', 'year', 'slug'];
+    protected $fillable = ['name', 'popular_film','born'  ];
 }

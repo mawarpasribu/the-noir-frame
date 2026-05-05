@@ -4,40 +4,61 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Movie; // Pastikan model Movie sudah ada
+use App\Models\Movie;
+use App\Models\Genre;
+use App\Models\Actor;
 
 class MovieController extends Controller
 {
-    // Fungsi untuk halaman Home publik
+    // === AKSES PUBLIK ===
+    
+    // Fungsi home yang hilang inilah penyebab error di gambar tadi
     public function home()
     {
-        return view('home'); 
+        // Mengambil 6 film terbaru untuk landing page
+        $movies = Movie::latest()->take(6)->get();
+        return view('home', compact('movies')); 
     }
 
-    // Fungsi untuk halaman daftar Movie publik
     public function allMovies()
     {
-        return view('movie');
+        $movies = Movie::all();
+        return view('movie', compact('movies'));
     }
 
-    // Fungsi untuk detail movie
-    public function show($slug)
-    {
-        return view('movies-spesifik');
-    }
-
-    // Fungsi untuk halaman daftar movie di ADMIN
+    // === AKSES ADMIN ===
+    
     public function index()
     {
-        $movies = Movie::all();
-        return view('admin.movies.index',compact('movies'));
+        $movies = Movie::all(); 
+        return view('movies.index', compact('movies'));
     }
 
-    // Tambahkan fungsi createView, editView, dll sesuai rute web.php Anda
-    
     public function createView()
     {
-        $genres = \App\Models\Genre::all();
-        return view('admin.movies.create');
+        $genres = Genre::all();
+        $actors = Actor::all();
+        return view('movies.create', compact('genres', 'actors'));
     }
+    public function store(Request $request)
+{
+    $request->validate([
+        'title' => 'required',
+        'release_year' => 'required|integer',
+    ]);
+
+    \App\Models\Movie::create([
+        'title' => $request->title,
+        'slug' => \Illuminate\Support\Str::slug($request->title),
+        'release_year' => $request->release_year,
+        'cover_file' => $request->file('cover_file') ? $request->file('cover_file')->store('covers', 'public') : null,
+    ]);
+
+    // 2. Simpan relasi ke tabel movie_genres_relationships (Jika ada input genre)
+    if ($request->genre_id) {
+        $movie->genres()->attach($request->genre_id);
+    }
+
+    return redirect()->route('movies.index')->with('success', 'Movie added successfully!');
+}
 }

@@ -8,23 +8,32 @@ use App\Models\Actor;
 
 class ActorController extends Controller
 {
-    // Fungsi untuk halaman daftar Actor publik
-    public function publicIndex()
-    {
-        return view('actor');
-    }
-
-    // Fungsi untuk halaman daftar aktor di ADMIN
-    
     public function index()
     {
-        $actors = Actor::all();
-        return view('admin.actors.index');
+        // Gunakan try-catch agar jika tabel belum ada di database 'laraveltrpl', tidak error 500
+        try {
+            $actors = Actor::all();
+        } catch (\Exception $e) {
+            $actors = collect(); // Kirim koleksi kosong jika database bermasalah
+        }
+        
+        return view('actors.index', compact('actors'));
     }
 
-    // Fungsi create untuk admin
     public function create()
     {
-        return view('admin.actors.create');
+        return view('actors.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required',
+            'popular_film' => 'required',
+            'born' => 'required',
+        ]);
+
+        Actor::create($request->all());
+        return redirect()->route('actors.index');
     }
 }

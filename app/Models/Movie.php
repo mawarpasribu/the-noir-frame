@@ -7,14 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Movie extends Model
 {
-    /** @use HasFactory<\Database\Factories\MovieFactory> */
     use HasFactory;
 
     protected $table = 'movies';
-    protected $primaryKey = 'id';
-    protected $keyType = 'int';
-    public $incrementing = true;
-    public $timestamps = true;
     protected $fillable = [
         'title',
         'slug',
@@ -22,6 +17,7 @@ class Movie extends Model
         'cover_file',
     ];
     
+    // Relasi ke Genre (Jika satu film bisa banyak genre)
     public function genres()
     {
         return $this->belongsToMany(
@@ -30,5 +26,11 @@ class Movie extends Model
             'movie_id',
             'genre_id'
         );
+    }
+
+    // Relasi ke Actor (Opsional, jika kamu ingin menampilkan nama aktor di detail film)
+    public function actor()
+    {
+        return $this->belongsTo(Actor::class, 'actor_id');
     }
 }
