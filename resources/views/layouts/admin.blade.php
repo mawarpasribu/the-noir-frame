@@ -9,11 +9,9 @@
 </head>
 <body class="bg-gray-50 flex h-screen">
 
-    <!-- Sidebar (Gunakan file sidebar.blade.php kamu) -->
     @include('admin.partials.sidebar')
 
     <div class="flex-1 flex flex-col overflow-hidden">
-        <!-- Header (Gunakan file header.blade.php kamu) -->
         @include('admin.partials.header')
 
         <!-- Main Content -->

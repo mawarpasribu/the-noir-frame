@@ -8,7 +8,7 @@
         <!-- Profil Administrator -->
         <div style="position: absolute; top: 20px; right: 40px; display: flex; align-items: center; gap: 12px; background: #18181b; padding: 8px 15px; border-radius: 50px; border: 1px solid #333;">
             <div style="text-align: right;">
-                <p style="margin: 0; font-size: 13px; font-weight: bold; color: white;">Mawar Pasaribu</p>
+                <p style="margin: 0; font-size: 13px; font-weight: bold; color: white;"></p>
                 <p style="margin: 0; font-size: 10px; color: #a1a1aa;">Administrator</p>
             </div>
             <img src="https://i.pravatar.cc/128?img=33" style="width: 38px; height: 38px; border-radius: 50%; border: 2px solid #e50914;">
@@ -30,7 +30,7 @@
                 </div>
 
                 <div style="margin-bottom: 20px;">
-                    <label style="color: #a1a1aa; display: block; margin-bottom: 8px;">Born</label>
+                    <label style="color: #a1a1aa; display: block; margin-bottom: 8px;">Year</label>
                     <input type="date" name="born" style="width: 100%; padding: 12px; border-radius: 6px; background: #09090b; border: 1px solid #333; color: white;" required>
                 </div>
 

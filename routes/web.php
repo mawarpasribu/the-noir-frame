@@ -2,14 +2,18 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\MovieController;
 use App\Http\Controllers\Admin\ActorController; 
-use App\Http\Controllers\Admin\GenreController;
+use App\Http\Controllers\GenreController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\AuthController;
+
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::get('/', [MovieController::class, 'home'])->name('home');
 
 Route::prefix('admin')->group(function () {
     Route::resource('genres', GenreController::class);
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard'); 
-    })->name('admin.dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+
 
     Route::get('/movies', [MovieController::class, 'index'])->name('movies.index');
     Route::get('/movies/create', [MovieController::class, 'createView'])->name('movies.create');

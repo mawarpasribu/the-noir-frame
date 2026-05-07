@@ -2,12 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\GenreCreateRequest;
-use App\Http\Requests\GenreUpdateRequest;
-use App\Http\Resources\GenreCollection;
-use App\Http\Resources\GenreResource;
 use App\Models\Genre;
-use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -16,51 +11,42 @@ class GenreController extends Controller
     public function index()
     {
         $genres = Genre::all();
-        
-        return (new GenreCollection($genres))->setProperties('Genres retrieved successfully', 200);
+        return view('genres.index', compact('genres'));
     }
 
-    public function create(GenreCreateRequest $request)
+    public function create()
     {
-        $data = $request->validated();
-        $data['slug'] = Str::slug($data['name']);        
-        $genre = Genre::create($data);
-        
-        return (new GenreResource($genre))->response()->setStatusCode(201);
+        return view('genres.create');
     }
 
-    public function update(GenreUpdateRequest $request, string $slug)
+    public function store(Request $request)
     {
-        $data = $request->validated();
-        $genre = Genre::where('slug', $slug)->first();
-
-        if (!$genre) {
-            throw new HttpResponseException(response()->json([
-                'message' => 'Genre not found'
-            ], 404));
-        }
-
-        $data['slug'] = Str::slug($data['name']);
-        $genre->update($data);
-        
-        return (new GenreResource($genre))->response()->setStatusCode(200);
+        $request->validate(['name' => 'required|unique:genres,name']);
+        Genre::create([
+            'name' => $request->name,
+            'slug' => Str::slug($request->name),
+        ]);
+        return redirect()->route('genres.index');
     }
 
-    public function delete(string $slug)
+    public function edit($id)
     {
-        $genre = Genre::where('slug', $slug)->first();
+        $genre = Genre::findOrFail($id);
+        return view('genres.edit', compact('genre'));
+    }
 
-        if (!$genre) {
-            throw new HttpResponseException(response()->json([
-                'message' => 'Genre not found'
-            ], 404));
-        }
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'name' => 'required|unique:genres,name,' . $id,
+        ]);
 
-        $genre->delete();
+        $genre = Genre::findOrFail($id);
+        $genre->update([
+            'name' => $request->name,
+            'slug' => Str::slug($request->name),
+        ]);
 
-        return response()->json([
-            'message' => 'Genre deleted successfully'
-        ])->setStatusCode(200);
-
+        return redirect()->route('genres.index');
     }
 }
